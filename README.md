@@ -10,4 +10,4 @@ pip install -r requirements.txt
 cp .env.example .env
 flask --app app init-db
 flask --app app seed
-flask --app app run
+flask --app app run# Performance optimization 1796200136
