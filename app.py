@@ -1,3 +1,4 @@
+import metrics
 import os
 from flask import Flask, redirect, url_for, render_template
 from flask_login import current_user
